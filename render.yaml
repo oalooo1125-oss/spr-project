@@ -1,8 +1,8 @@
 services:
   - type: web
-    name: spr-app
+    name: spr-project
     env: python
-    buildCommand: ./build.sh
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py makemigrations main && python manage.py migrate
     startCommand: gunicorn spr_project.wsgi:application
     envVars:
       - key: DJANGO_SECRET_KEY
@@ -11,3 +11,5 @@ services:
         value: false
       - key: ALLOWED_HOSTS
         value: .onrender.com
+      - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false
