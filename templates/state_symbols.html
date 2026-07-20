@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Государственные символы{% endblock %}
+{% block content %}
+<h1>Государственные символы</h1>
+<div class="row">
+    {% for symbol in symbols %}
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <img src="{{ symbol.image.url }}" class="card-img-top" alt="{{ symbol.name }}">
+                <div class="card-body">
+                    <h5 class="card-title">{{ symbol.name }}</h5>
+                    {% if symbol.description %}
+                        <div>{{ symbol.description|safe }}</div>
+                    {% endif %}
+                    {% if symbol.audio %}
+                        <audio controls class="w-100 mt-2">
+                            <source src="{{ symbol.audio.url }}" type="audio/mpeg">
+                            Ваш браузер не поддерживает аудио.
+                        </audio>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <p>Символы не добавлены.</p>
+    {% endfor %}
+</div>
+{% endblock %}

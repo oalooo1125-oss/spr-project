@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}{{ news.title }}{% endblock %}
+{% block content %}
+<h1>{{ news.title }}</h1>
+{% if news.image %}
+    <img src="{{ news.image.url }}" class="img-fluid mb-3" alt="{{ news.title }}">
+{% endif %}
+<div>{{ news.content|safe }}</div>
+<p class="text-muted">Опубликовано: {{ news.pub_date|date:"d.m.Y H:i" }}</p>
+<a href="{% url 'news_list' %}" class="btn btn-secondary">&larr; Назад</a>
+{% endblock %}

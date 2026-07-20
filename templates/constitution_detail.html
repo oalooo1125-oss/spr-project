@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Конституция{% endblock %}
+{% block content %}
+<h1>{{ object.title|default:"Конституция" }}</h1>
+{% if object %}
+    {% if object.document %}
+        <p><a href="{{ object.document.url }}" class="btn btn-outline-primary">Скачать PDF</a></p>
+    {% endif %}
+    <div class="content">{{ object.content|safe }}</div>
+    <p class="text-muted mt-3">Последнее обновление: {{ object.updated_at }}</p>
+{% else %}
+    <p>Документ пока не добавлен.</p>
+{% endif %}
+{% endblock %}

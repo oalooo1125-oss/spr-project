@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: spr-app
+    env: python
+    buildCommand: ./build.sh
+    startCommand: gunicorn spr_project.wsgi:application
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: false
+      - key: ALLOWED_HOSTS
+        value: .onrender.com
